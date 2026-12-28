@@ -17,17 +17,49 @@ if($('.viewer'))import('./car.js').then(m=>m.start($('.viewer'))).catch(error=>{
 const slider=$('#slider')
 if(slider){
  const track=$('.comparison'),sticky=track.firstElementChild
- const show=()=>$('.wipe').style.setProperty('--cut',slider.value+'%')
- function scrub(){
- const travel=track.offsetHeight-sticky.offsetHeight
- if(motion.matches||travel<1)return
- const f=(parseFloat(getComputedStyle(sticky).top)-track.getBoundingClientRect().top)/travel
- slider.value=100-100*Math.min(1,Math.max(0,f))
- show()
+ const wash=$('.wash')
+ function show(){
+   const n=Number(slider.value)
+   $('.wipe').style.setProperty('--cut',100-n+'%')
+   $('#phase').textContent=n<10?'01 / Sebelum':n<50?'02 / Pencucian':n<90?'03 / Pemolesan':'04 / Sesudah'
+   slider.setAttribute('aria-valuetext',n+'% · '+$('#phase').textContent.split('/ ')[1])
  }
- slider.oninput=show
+ function scrub(){
+   const travel=track.offsetHeight-sticky.offsetHeight
+   if(motion.matches||travel<1)return
+   const f=(parseFloat(getComputedStyle(sticky).top)-track.getBoundingClientRect().top)/travel
+   const n=100*Math.min(1,Math.max(0,f))
+   if(+slider.dataset.precise!==n){
+     slider.value=Math.round(n)
+     slider.dataset.precise=n
+     slider.dispatchEvent(new Event('input'))
+   }
+ }
+ slider.addEventListener('input',e=>{
+   if(e.isTrusted)delete slider.dataset.precise
+   show()
+ })
+ let drag
+ wash.onpointerdown=e=>{
+   if(!e.isPrimary)return
+   drag=[e.clientX,+slider.value]
+   wash.setPointerCapture(e.pointerId)
+ }
+ wash.onpointermove=e=>{
+   if(!drag||!e.isPrimary)return
+   slider.value=drag[1]+100*(e.clientX-drag[0])/wash.clientWidth
+   delete slider.dataset.precise
+   slider.dispatchEvent(new Event('input'))
+ }
+ wash.onlostpointercapture=()=>drag=null
  addEventListener('scroll',scrub,{passive:true});addEventListener('resize',scrub)
- motion.addEventListener('change',()=>{slider.value=50;show();scrub()});scrub()
+ motion.addEventListener('change',scrub);show();scrub()
+ const lazy=new IntersectionObserver(entries=>{
+   if(!entries.some(e=>e.isIntersecting))return
+   lazy.disconnect()
+   import('./car.js').then(m=>m.start(wash,slider)).catch(error=>console.warn('Pembanding foto',error.message))
+ },{rootMargin:'750px'})
+ lazy.observe(track)
 }
 if($('#filter'))$('#filter').onchange=e=>{
  all('[data-type]').forEach(el=>el.hidden=!!+e.target.value&&classes[e.target.value-1]!==el.dataset.type)

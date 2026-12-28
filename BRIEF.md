@@ -10,7 +10,7 @@ Split stage menempatkan pesan dan tombol di sebelah objek agar pembaca tetap dap
 |---|---|---|---|
 | Pembuka | Penasaran dengan kilau | Kamera mengorbit dan naik | Kontrol di bawah mobil |
 | Layanan | Temukan jenis perawatan | Empat kolom | Dua kolom |
-| Pembuktian | Puncak saat debu tersapu | Batas bergerak dengan gulir | Batas sentuh dan gulir |
+| Pembuktian | Puncak saat debu tersapu | Orbit dan sapuan kotoran mengikuti gulir | Geser pada mobil atau kontrol progres |
 | Harga | Bandingkan pilihan | Dua panel | Berurutan |
 | Penutup | Kurangi keraguan | Cabang dan FAQ | Daftar ringkas |
 

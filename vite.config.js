@@ -29,8 +29,11 @@ const faq=`<section class="pad split"><div>${head('Panduan','Sebelum ke studio')
  ['Bagaimana merawat film setelah pemasangan?','Ikuti waktu tunggu dari pemasang sebelum mencuci. Hindari mengarahkan air bertekanan tinggi ke tepi film. Jika tepi mulai terangkat, jadwalkan pemeriksaan.'],
  ['Apakah jadwal langsung dikunci?','Di versi demo kamu hanya membuat draf permintaan. Belum ada reservasi atau pembayaran.']
  ].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`
-const before=`<section id="hasil" class="track comparison"><div class="sticky"><div class="line"><div>${head('Before / After · Ilustrasi','Lihat bedanya')}</div><small>GESER PEMBATAS ↔</small></div>
- <div class="wipe">${pic('after','Bodi merah mengilap setelah detailing')}${pic('before','Bodi tertutup kotoran sebelum detailing')}<b>Sebelum</b><b>Sesudah</b><i>↔</i><input id="slider" aria-label="Porsi sebelum detailing" type="range" min="0" max="100" value="50"></div></div></section>`
+const before=`<section id="hasil" class="track comparison"><div class="sticky">
+ <div class="line"><div>${head('Before / After · Simulasi','Lihat bedanya')}</div><small id="phase">01 / Sebelum</small></div>
+ <div class="wash"><div class="wipe">${pic('after','Bodi mengilap setelah detailing')}${pic('before','Bodi tertutup kotoran sebelum detailing')}<i>↔</i></div></div>
+ <div class="scrubber"><div class="line"><b>Sebelum</b><small>Geser untuk melihat proses</small><b>Sesudah</b></div><input id="slider" aria-label="Progres detailing mobil" type="range" min="0" max="100" value="0"></div>
+ </div></section>`
 const top=`<div class="track stage"><section class="sticky showcase">
  <div class="copy"><div class="tag">Premium Auto Detailing</div><h1>Kilau yang<br><em>bertahan.</em></h1><p>Detailing, ceramic coating, dan proteksi PPF untuk mobil kesayanganmu di Jabodetabek.</p><div class="actions">${link('estimasi','Hitung harga')}<a href="#hasil">Lihat hasil ↓</a></div></div>
  <div class="machine"><div class="viewer" role="group" aria-label="Mobil konsep 3D. Geser atau gunakan panah untuk memutar, Home untuk kembali."><img src="./poster.webp" fetchpriority="high" alt="Mobil sport merah di bawah lampu studio"></div>

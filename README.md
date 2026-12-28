@@ -2,7 +2,7 @@
 
 Demo statis berbahasa Indonesia untuk bisnis auto detailing. Ada 42 halaman termasuk 35 detail paket. Semua gambar merupakan ilustrasi, termasuk perbandingan sebelum dan sesudah. Nama pelanggan, wilayah operasional, penawaran dan garansi adalah contoh. Situs memakai noindex.
 
-[Desktop](docs/desktop.jpg) · [HP](docs/mobile.jpg) · [Pembanding](docs/hasil.jpg)
+[Desktop](docs/desktop.jpg) · [HP](docs/mobile.jpg) · [Sebelum](docs/sebelum.jpg) · [Proses 3D](docs/hasil.jpg) · [Sesudah](docs/sesudah.jpg)
 
 ## Menjalankan di laptop
 
@@ -36,3 +36,9 @@ Hasil produksi berada di dist. Gunakan server HTTP. File 3D dimuat dinamis di be
 [Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) © 2024 Darmstadt Graphics Group GmbH, model dan tekstur oleh Eric Chadwick berdasarkan karya Unity Fan. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Model dikompresi dengan glTF Transform, Meshopt dan WebP. Material diubah di runtime. Poster berasal dari render model. Logo Khronos dan 3D Commerce milik Khronos Group, tidak ada afiliasi atau dukungan. Lihat [ketentuan logo](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/LICENSES/LicenseRef-LegalMark-Khronos.txt).
 
 Ilustrasi layanan, galeri dan pembanding dibuat dengan AI. Lisensi Barlow Condensed dan Manrope ada di public bersama pemberitahuan Three.js dan Meshoptimizer. Runtime scroll dari [Scroll Craft](https://github.com/nateherkai/scroll-craft) mengikuti lisensi MIT di vendor/LICENSE.
+
+## Transformasi 3D
+
+Di beranda atau portofolio, gulir sampai bagian **Lihat bedanya**. Kamera mengitari mobil satu putaran. Kotoran menghilang dari depan ke belakang dan pantulan kembali muncul. Gulir balik untuk membalik proses. Geser langsung di atas mobil atau gunakan slider dan tombol panah, Home serta End. Saat pengurangan gerak aktif gunakan kontrol manual.
+
+Model diunduh sekali per halaman. Objek pembanding dibuat mendekati layar dengan material tersendiri sehingga pilihan warna hero tidak mengubah demonstrasi merah. finish.js membuat butiran dan noda secara prosedural pada permukaan. Efek merupakan simulasi visual. Dua ilustrasi foto mengambil alih selama pemuatan atau jika WebGL 2 tidak tersedia.

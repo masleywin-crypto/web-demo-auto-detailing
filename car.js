@@ -2,12 +2,22 @@ import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 
-export async function start(box){
+import {weather} from './finish.js'
+
+let source
+export async function start(box,slider=null){
  const canvas=document.createElement('canvas')
  const context=canvas.getContext('webgl2',{alpha:true,antialias:true})
  if(!context)throw Error('WebGL2')
  const renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true})
- const {scene:car}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('./auto.glb')
+ source??=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('./auto.glb')
+ const car=(await source).scene.clone()
+ const materials=new Map()
+ car.traverse(o=>{
+   if(!o.isMesh)return
+   if(!materials.has(o.material))materials.set(o.material,o.material.clone())
+   o.material=materials.get(o.material)
+ })
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(26,1,.05,80)
  const room=new T.Scene()
  room.background=new T.Color(.11,.115,.13)
@@ -31,6 +41,7 @@ export async function start(box){
  if(m.transmission>0){m.transmission=0;m.transparent=true;m.opacity=.60;m.color.set('#19222c');m.roughness=.13;m.metalness=.29}
  if(m.name==='License'){m.map=null;m.color.set('#121214')}
  })
+ const finish=slider?weather(car):null
  scene.add(car)
  const key=new T.DirectionalLight(0xfff8f7,1.35);key.position.set(-4,5,4);scene.add(key)
  const tex=document.createElement('canvas');tex.width=tex.height=256
@@ -45,18 +56,23 @@ export async function start(box){
  frame=0
  cur+=motion.matches?goal-cur:(goal-cur)*(Math.min(1,Math.max(.14,(performance.now()-last)/110)))
  last=performance.now();if(Math.abs(goal-cur)<.001)cur=goal
+ const phase=slider?T.MathUtils.clamp(cur/(Math.PI*2),0,1):0
+ if(finish)finish.value=phase
  const theta=base+cur
- const radius=5.72/Math.tan(camera.fov*Math.PI/360)/camera.aspect*.5
+ const radius=(slider?5.72-.18*Math.sin(phase*Math.PI)**2:5.72)/Math.tan(camera.fov*Math.PI/360)/camera.aspect*.5
  camera.position.set(Math.sin(theta)*radius,(.17+.125*(1-Math.cos(cur)))*radius,Math.cos(theta)*radius)
- camera.lookAt(0,-.045,0)
+ camera.lookAt(0,slider?-.16:-.045,0)
  renderer.render(scene,camera)
+ if(slider)box.dataset.clean=Math.round(phase*100)
  box.dataset.angle=Math.round(cur*180/Math.PI)
  if(cur!==goal)queue()
  }
  function queue(){if(!frame)frame=requestAnimationFrame(render)}
  function update(){
  const travel=track.offsetHeight-track.firstElementChild.offsetHeight
- const previous=goal;goal=offset+(!motion.matches&&travel>1?T.MathUtils.clamp((parseFloat(getComputedStyle(track.firstElementChild).top)-track.getBoundingClientRect().top)/travel,0,1)*Math.PI*2:0)
+ const previous=goal
+ if(slider)goal=Number(slider.dataset.precise??slider.value)*Math.PI/50
+ else goal=offset+(!motion.matches&&travel>1?T.MathUtils.clamp((parseFloat(getComputedStyle(track.firstElementChild).top)-track.getBoundingClientRect().top)/travel,0,1)*Math.PI*2:0)
  if(previous!==goal||!box.classList.contains("live"))queue()
  }
  function resize(){
@@ -64,6 +80,9 @@ export async function start(box){
  renderer.setPixelRatio(Math.min(1.5,devicePixelRatio,1600/w));renderer.setSize(w,h,false)
  camera.aspect=w/h;camera.fov=2*Math.atan(.36/camera.aspect)*180/Math.PI;camera.updateProjectionMatrix();update();queue()
  }
+ if(slider){
+   slider.addEventListener('input',update)
+ }else{
  canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,offset];canvas.setPointerCapture(e.pointerId)})
  canvas.onpointermove=e=>{if(drag){offset=drag[1]-(e.clientX-drag[0])*6/box.clientWidth;update()}}
  canvas.onlostpointercapture=()=>drag=null
@@ -73,8 +92,9 @@ export async function start(box){
  document.querySelectorAll('[data-color]').forEach(t=>t.setAttribute('aria-pressed',t===b))
  queue()
  })
+ }
  resize();cancelAnimationFrame(frame);render()
- box.append(canvas);box.classList.add('live');box.tabIndex=0
- canvas.onwebglcontextlost=()=>{box.classList.remove('live');box.tabIndex=-1;track.classList.add("static")}
- new ResizeObserver(entries=>{const {width,height}=entries[0].contentRect;if(Math.abs(renderer.getSize(new T.Vector2()).x-width)>1||Math.abs(renderer.getSize(new T.Vector2()).y-height)>1)resize()}).observe(box);addEventListener('scroll',update,{passive:true});motion.addEventListener('change',update)
+ box.append(canvas);box.classList.add('live');if(!slider)box.tabIndex=0
+ canvas.onwebglcontextlost=()=>{box.classList.remove('live');box.tabIndex=-1;if(!slider)track.classList.add("static")}
+ new ResizeObserver(entries=>{const {width,height}=entries[0].contentRect;if(Math.abs(renderer.getSize(new T.Vector2()).x-width)>1||Math.abs(renderer.getSize(new T.Vector2()).y-height)>1)resize()}).observe(box);if(!slider)addEventListener('scroll',update,{passive:true});motion.addEventListener('change',update)
 }
