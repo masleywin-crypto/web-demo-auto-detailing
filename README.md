@@ -28,7 +28,7 @@ Hasil produksi berada di dist. Gunakan server HTTP. File 3D dimuat dinamis di be
 - data.js memuat paket, cakupan, harga dalam ribuan rupiah, pengali kelas, area studio dan nomor WhatsApp. Isi whatsapp dengan nomor bisnis berawalan 62 tanpa spasi untuk membuka tautan draf. Pengguna tetap menentukan pengiriman.
 - vite.config.js menghasilkan halaman, navigasi, promosi dan konten. Sesuaikan bonus Daily Gloss di beranda dan detail jika promosi berubah.
 - app.js mengatur pembanding, kalkulasi, validasi dan garansi demo VLT-001. Booking mulai besok, Senin sampai Sabtu WIB, tanpa pemeriksaan kapasitas. Draf sementara hilang saat halaman dimuat ulang. Tidak ada penyimpanan, transaksi atau pesan otomatis.
-- car.js mengatur kamera, pencahayaan, material dan kontrol. ppf.js menggambar lapisan 3D pada panel cat. Warna biru menandai zona ilustratif dan bukan pola potong aktual.
+- car.js mengatur kamera, pencahayaan dan kontrol. detailing.js menambahkan ban beralur, bibir velg, detail cakram, kisi bumper, lensa dan material pada model Car Concept. Koordinat roda mengikuti model 4,7 m dengan roda depan berbelok 30°. Jika model diganti, ukur ulang posisi roda dan periksa nama material palet. ppf.js menggambar lapisan 3D pada panel cat. Warna biru menandai zona ilustratif dan bukan pola potong aktual.
 - Sebelum dipakai klien, ganti seluruh data simulasi dan foto, tinjau ketentuan garansi, konfigurasi tujuan kontak dan integrasikan sistem jadwal yang memverifikasi kapasitas di server. Verifikasi hak penggunaan aset dan identitas merek. Aktifkan pengindeksan hanya untuk situs resmi.
 
 ## Atribusi
