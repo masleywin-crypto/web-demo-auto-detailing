@@ -1,0 +1,38 @@
+# VELTOR Auto Studio
+
+Demo statis berbahasa Indonesia untuk bisnis auto detailing. Ada 42 halaman termasuk 35 detail paket. Semua gambar merupakan ilustrasi, termasuk perbandingan sebelum dan sesudah. Nama pelanggan, wilayah operasional, penawaran dan garansi adalah contoh. Situs memakai noindex.
+
+[Desktop](docs/desktop.jpg) · [HP](docs/mobile.jpg) · [Pembanding](docs/hasil.jpg)
+
+## Menjalankan di laptop
+
+Gunakan Node.js 24 dan npm. Dari terminal folder proyek jalankan perintah berikut.
+
+```sh
+npm ci
+npm run dev
+```
+
+Buka alamat Local dari terminal. Gunakan browser dengan akselerasi grafis untuk melihat objek 3D. Halaman dihasilkan saat Vite mulai. Jangan mengedit HTML hasil generasi. Mulai ulang server setelah mengganti data atau templat.
+
+```sh
+npm run build
+node verify.mjs
+npm run preview
+```
+
+Hasil produksi berada di dist. Gunakan server HTTP. File 3D dimuat dinamis di beranda. Peringatan ukuran modul Three.js di atas 500 kB sebelum kompresi dapat muncul. Bila WebGL 2 tidak tersedia, poster tetap tampil. Panah kiri dan kanan memutar mobil, Home menghapus offset manual. Mode minim gerak menonaktifkan animasi gulir. Layar pendek memakai kontrol manual.
+
+## Konfigurasi
+
+- data.js memuat paket, cakupan, harga dalam ribuan rupiah, pengali kelas, area studio dan nomor WhatsApp. Isi whatsapp dengan nomor bisnis berawalan 62 tanpa spasi untuk membuka tautan draf. Pengguna tetap menentukan pengiriman.
+- vite.config.js menghasilkan halaman, navigasi, promosi dan konten. Sesuaikan bonus Daily Gloss di beranda dan detail jika promosi berubah.
+- app.js mengatur pembanding, kalkulasi, validasi dan garansi demo VLT-001. Booking mulai besok, Senin sampai Sabtu WIB, tanpa pemeriksaan kapasitas. Draf sementara hilang saat halaman dimuat ulang. Tidak ada penyimpanan, transaksi atau pesan otomatis.
+- car.js mengatur kamera, pencahayaan, material dan kontrol. Simulasi PPF di kalkulator berupa ilustrasi zona pada poster. Warna biru tidak menunjukkan pola potong sebenarnya.
+- Sebelum dipakai klien, ganti seluruh data simulasi dan foto, tinjau ketentuan garansi, konfigurasi tujuan kontak dan integrasikan sistem jadwal yang memverifikasi kapasitas di server. Verifikasi hak penggunaan aset dan identitas merek. Aktifkan pengindeksan hanya untuk situs resmi.
+
+## Atribusi
+
+[Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) © 2024 Darmstadt Graphics Group GmbH, model dan tekstur oleh Eric Chadwick berdasarkan karya Unity Fan. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Model dikompresi dengan glTF Transform, Meshopt dan WebP. Material diubah di runtime. Poster berasal dari render model. Logo Khronos dan 3D Commerce milik Khronos Group, tidak ada afiliasi atau dukungan. Lihat [ketentuan logo](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/LICENSES/LicenseRef-LegalMark-Khronos.txt).
+
+Ilustrasi layanan, galeri dan pembanding dibuat dengan AI. Lisensi Barlow Condensed dan Manrope ada di public bersama pemberitahuan Three.js dan Meshoptimizer. Runtime scroll dari [Scroll Craft](https://github.com/nateherkai/scroll-craft) mengikuti lisensi MIT di vendor/LICENSE.
