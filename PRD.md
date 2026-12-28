@@ -16,3 +16,9 @@ Tujuan utama pemilik mobil adalah memilih perawatan, memahami harga dan menyiapk
 - H2 lulus untuk guliran dua arah, seret penunjuk dan keyboard pada tiga lebar. Kontrol manual dan gulir menggerakkan kamera serta perubahan material. Foto menjadi tampilan cadangan.
 - K1, K2, B1, G1 lulus pada cakupan demo. Pemeriksaan mencakup semua halaman tanpa WebGL dalam mode minim gerak, filter galeri, pemilihan paket, ganti kelas, perbandingan, pemilihan zona film, tanggal Minggu dan hari kerja, pemilihan cabang serta kode valid dan tidak dikenal. Audit axe di 390 px pada tujuh halaman utama dan satu detail tanpa temuan setelah koreksi.
 - Instalasi bersih, build dan verify.mjs lulus dengan 724 referensi lokal dan 140 kombinasi harga. Belum diuji pada Safari, Firefox atau perangkat fisik. Waktu render pada GPU sasaran belum diukur. WhatsApp dan hosting publik belum diaktifkan.
+
+## H3 — Simulasi pemasangan PPF
+
+Di halaman estimasi, gunakan model mobil hero dan tampilkan film transparan dengan tint biru. Kamera menyorot cakupan pilihan. Gerakan dapat diulang. Pilihan terakhir harus menang bila area diganti dengan cepat. Pertahankan kelas mobil sampai draf. Tampilkan cakupan langsung untuk reduced motion dan poster jika WebGL tidak tersedia. Model ini ilustrasi visual, bukan panduan pemasangan.
+
+H3 lulus di Chromium dengan WebGL 2 melalui SwiftShader pada 390, 768 dan 1440 px. Cakupan tes meliputi tiga area, putar ulang, pilihan beruntun, rotasi keyboard, reduced motion dan penerusan harga ke booking. Draf SUV Full Body diperiksa terpisah pada 390 px. Uji tanpa WebGL, build dan verifikasi tautan lulus. Belum mengukur kecepatan di perangkat fisik.

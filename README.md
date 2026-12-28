@@ -28,7 +28,7 @@ Hasil produksi berada di dist. Gunakan server HTTP. File 3D dimuat dinamis di be
 - data.js memuat paket, cakupan, harga dalam ribuan rupiah, pengali kelas, area studio dan nomor WhatsApp. Isi whatsapp dengan nomor bisnis berawalan 62 tanpa spasi untuk membuka tautan draf. Pengguna tetap menentukan pengiriman.
 - vite.config.js menghasilkan halaman, navigasi, promosi dan konten. Sesuaikan bonus Daily Gloss di beranda dan detail jika promosi berubah.
 - app.js mengatur pembanding, kalkulasi, validasi dan garansi demo VLT-001. Booking mulai besok, Senin sampai Sabtu WIB, tanpa pemeriksaan kapasitas. Draf sementara hilang saat halaman dimuat ulang. Tidak ada penyimpanan, transaksi atau pesan otomatis.
-- car.js mengatur kamera, pencahayaan, material dan kontrol. Simulasi PPF di kalkulator berupa ilustrasi zona pada poster. Warna biru tidak menunjukkan pola potong sebenarnya.
+- car.js mengatur kamera, pencahayaan, material dan kontrol. ppf.js menggambar lapisan 3D pada panel cat. Warna biru menandai zona ilustratif dan bukan pola potong aktual.
 - Sebelum dipakai klien, ganti seluruh data simulasi dan foto, tinjau ketentuan garansi, konfigurasi tujuan kontak dan integrasikan sistem jadwal yang memverifikasi kapasitas di server. Verifikasi hak penggunaan aset dan identitas merek. Aktifkan pengindeksan hanya untuk situs resmi.
 
 ## Atribusi
@@ -42,3 +42,11 @@ Ilustrasi layanan, galeri dan pembanding dibuat dengan AI. Lisensi Barlow Conden
 Di beranda atau portofolio, gulir sampai bagian **Lihat bedanya**. Kamera mengitari mobil satu putaran. Kotoran menghilang dari depan ke belakang dan pantulan kembali muncul. Gulir balik untuk membalik proses. Geser langsung di atas mobil atau gunakan slider dan tombol panah, Home serta End. Saat pengurangan gerak aktif gunakan kontrol manual.
 
 Model diunduh sekali per halaman. Objek pembanding dibuat mendekati layar dengan material tersendiri sehingga pilihan warna hero tidak mengubah demonstrasi merah. finish.js membuat butiran dan noda secara prosedural pada permukaan. Efek merupakan simulasi visual. Dua ilustrasi foto mengambil alih selama pemuatan atau jika WebGL 2 tidak tersedia.
+
+## Pemasangan PPF
+
+[Animasi saat pemasangan](docs/ppf-proses.jpg) · [Pratinjau desktop](docs/ppf.jpg) · [Pratinjau ponsel](docs/ppf-mobile.jpg)
+
+Buka **Cek Harga → Cakupan film** atau akses `estimasi.html#ppf`. Pilih bumper depan, bumper dan kap, atau seluruh bodi. Kamera mengikuti area pilihan. Tepi film terangkat lalu menempel ke permukaan. Geser mobil atau gunakan panah kiri dan kanan untuk inspeksi. Home mengembalikan sudut awal. Tombol Putar ulang memulai lagi area terakhir. Dalam mode minim gerak cakupan akhir ditampilkan langsung. Browser tanpa WebGL 2 memakai poster ilustratif.
+
+Harga di bawah pemilih area mengikuti kelas mobil. Klik **Gunakan paket ini** untuk menerapkan pratinjau ke kalkulator sebelum membuat draf booking. Tiga zona mewakili Bumper Guard, Front Essential dan Full Body. Material hanya menyorot bagian eksterior yang dipilih pada model konsep. Batas kap dan bumper diperkirakan dari koordinat model karena panel-panel tersebut tergabung. Ganti batas dan nama mesh jika mengganti model.

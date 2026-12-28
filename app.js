@@ -88,10 +88,32 @@ if(pack){
  price()
  if(other){
  $('#swap').onclick=()=>{const v=pack.value;pack.value=other.value;other.value=v;price()}
- const zone=$('#zone')
- const film=()=>$('.film').style.setProperty('--area',['25%','53%','100%'][zone.value])
- zone.onchange=()=>{film();const layer=$('.film');layer.classList.remove('coat');void layer.offsetWidth;layer.classList.add('coat')};film()
- $('#use').onclick=()=>{pack.value=['bumper-guard','front-essential','full-body'][zone.value];price();pack.focus();scrollTo({top:0,behavior:motion.matches?'instant':'smooth'})}
+ const zone=$('#zone'),layer=$('.film')
+ const ids=['bumper-guard','front-essential','full-body']
+ const label=()=>{
+   const p=plans.find(p=>p.id===ids[zone.value])
+   $('#choice').textContent=p.label+' · '+money(cost(p,+cls.value))
+ }
+ function preview(){
+   layer.style.setProperty('--area',['25%','53%','100%'][zone.value])
+   layer.classList.remove('coat');void layer.offsetWidth;layer.classList.add('coat')
+   label()
+ }
+ function sync(){
+   const i=ids.indexOf(pack.value)
+   if(i>=0&&i!==+zone.value){zone.value=i;zone.dispatchEvent(new Event('change'))}
+ }
+ zone.onchange=preview;sync();preview()
+ cls.addEventListener('change',label)
+ pack.addEventListener('change',sync)
+ $('#swap').addEventListener('click',sync)
+ $('#use').onclick=()=>{pack.value=ids[zone.value];price();pack.focus();scrollTo({top:0,behavior:motion.matches?'instant':'smooth'})}
+ const observeFilm=new IntersectionObserver(entries=>{
+   if(!entries.some(e=>e.isIntersecting))return
+   observeFilm.disconnect()
+   import('./car.js').then(m=>m.start(layer)).catch(error=>console.warn('Ilustrasi PPF',error.message))
+ },{threshold:.25})
+ observeFilm.observe(layer)
  }
 }
 if(book){

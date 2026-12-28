@@ -4,6 +4,7 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 
 import {weather} from './finish.js'
 
+import {installFilm} from './ppf.js'
 let source
 export async function start(box,slider=null){
  const canvas=document.createElement('canvas')
@@ -52,6 +53,7 @@ export async function start(box,slider=null){
  shadow.rotation.x=-Math.PI/2;shadow.position.y=-size.y*scale/2;scene.add(shadow)
  let last=0;let offset=0,cur=0,goal=0,frame,drag,base=.93
  const track=box.closest('.track'),motion=matchMedia('(prefers-reduced-motion: reduce)')
+ const film=box.classList.contains('film')?installFilm(car,box,motion,queue):null
  function render(){
  frame=0
  cur+=motion.matches?goal-cur:(goal-cur)*(Math.min(1,Math.max(.14,(performance.now()-last)/110)))
@@ -62,6 +64,7 @@ export async function start(box,slider=null){
  const radius=(slider?5.72-.18*Math.sin(phase*Math.PI)**2:5.72)/Math.tan(camera.fov*Math.PI/360)/camera.aspect*.5
  camera.position.set(Math.sin(theta)*radius,(.17+.125*(1-Math.cos(cur)))*radius,Math.cos(theta)*radius)
  camera.lookAt(0,slider?-.16:-.045,0)
+ if(film)film(camera,cur)
  renderer.render(scene,camera)
  if(slider)box.dataset.clean=Math.round(phase*100)
  box.dataset.angle=Math.round(cur*180/Math.PI)
@@ -69,6 +72,7 @@ export async function start(box,slider=null){
  }
  function queue(){if(!frame)frame=requestAnimationFrame(render)}
  function update(){
+ if(film){goal=offset;queue();return}
  const travel=track.offsetHeight-track.firstElementChild.offsetHeight
  const previous=goal
  if(slider)goal=Number(slider.dataset.precise??slider.value)*Math.PI/50
@@ -79,6 +83,11 @@ export async function start(box,slider=null){
  const w=box.clientWidth,h=box.clientHeight
  renderer.setPixelRatio(Math.min(1.5,devicePixelRatio,1600/w));renderer.setSize(w,h,false)
  camera.aspect=w/h;camera.fov=2*Math.atan(.36/camera.aspect)*180/Math.PI;camera.updateProjectionMatrix();update();queue()
+ }
+ if(film){
+   const reset=()=>{offset=cur=goal=0}
+   document.querySelector('#zone').addEventListener('change',reset)
+   document.querySelector('#replay').addEventListener('click',reset)
  }
  if(slider){
    slider.addEventListener('input',update)
@@ -95,6 +104,6 @@ export async function start(box,slider=null){
  }
  resize();cancelAnimationFrame(frame);render()
  box.append(canvas);box.classList.add('live');if(!slider)box.tabIndex=0
- canvas.onwebglcontextlost=()=>{box.classList.remove('live');box.tabIndex=-1;if(!slider)track.classList.add("static")}
- new ResizeObserver(entries=>{const {width,height}=entries[0].contentRect;if(Math.abs(renderer.getSize(new T.Vector2()).x-width)>1||Math.abs(renderer.getSize(new T.Vector2()).y-height)>1)resize()}).observe(box);if(!slider)addEventListener('scroll',update,{passive:true});motion.addEventListener('change',update)
+ canvas.onwebglcontextlost=()=>{box.classList.remove('live');box.tabIndex=-1;if(track&&!slider)track.classList.add("static")}
+ new ResizeObserver(entries=>{const {width,height}=entries[0].contentRect;if(Math.abs(renderer.getSize(new T.Vector2()).x-width)>1||Math.abs(renderer.getSize(new T.Vector2()).y-height)>1)resize()}).observe(box);if(track&&!slider)addEventListener('scroll',update,{passive:true});motion.addEventListener('change',update)
 }
