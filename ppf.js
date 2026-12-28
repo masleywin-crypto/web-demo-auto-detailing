@@ -1,7 +1,7 @@
 import * as T from 'three'
 
 // Coordinates are in metres after the studio's 4.7 m normalization.
-// This concept car merges the nose and bonnet into one mesh.
+// The bonnet has its own primitive. The bumper shares a mesh with the fenders.
 export function installFilm(car,box,motion,queue){
  const zone=document.querySelector('#zone')
  const replay=document.querySelector('#replay')
@@ -16,7 +16,7 @@ export function installFilm(car,box,motion,queue){
     void main(){
       panel=(modelMatrix*vec4(position,1.)).xyz;
       float path=area<.5 ? .5+panel.x*.42 :
-        (2.38-panel.z)/(area<1.5?1.43:4.76);
+        (2.38-panel.z)/(area<1.5?1.59:4.76);
       edge=path-mix(-.21,1.18,progress);
       // Raise the advancing lip. Let the rest settle against the paint.
       float lift=smoothstep(-.01,.16,edge);
@@ -27,14 +27,16 @@ export function installFilm(car,box,motion,queue){
       gl_Position=projectionMatrix*view;
     }`,
    fragmentShader:`
+    uniform bool bonnet,carbon;
     uniform float area,progress;
     varying vec3 panel,N,eye;
     varying float edge;
     void main(){
       float x=abs(panel.x);
-      bool bumper=panel.z>1.72-.22*x && panel.y<.015-.072*x;
-      bool hood=panel.z>1.02 && x<.77+.13*(panel.z-1.) && panel.y>=.015-.072*x;
-      if(area<1.5 && !bumper && !(area>.5 && hood))discard;
+      if(carbon && (area<1.5 || panel.y<.55))discard;
+      bool bumper=!bonnet && panel.z>1.88-.15*x && panel.y<.063-.085*x;
+
+      if(area<1.5 && !bumper && !(area>.5 && bonnet))discard;
       if(edge>.16)discard;
       float rim=pow(1.-abs(dot(normalize(N),normalize(eye))),3.);
       float line=1.-smoothstep(.0,.014,abs(edge));
@@ -48,9 +50,17 @@ export function installFilm(car,box,motion,queue){
       #include <colorspace_fragment>
     }`
  })
- for(const name of ['BodyRearPanelsColor1','BodyRoofPanel']){
-   const panel=car.getObjectByName(name)
-   const film=new T.Mesh(panel.geometry,material)
+ material.uniforms.bonnet={value:false}
+ material.uniforms.carbon={value:false}
+ const hood=material.clone()
+ hood.uniforms={area,progress,bonnet:{value:true},carbon:{value:false}}
+ const roof=material.clone()
+ roof.uniforms={area,progress,bonnet:{value:false},carbon:{value:true}}
+ const panels=[]
+ car.traverse(o=>{if(['Paint','Meshesbody151Mtl'].includes(o.material?.name))panels.push(o)})
+ for(const panel of panels){
+   const layer=panel.material.name==='Meshesbody151Mtl'?roof:panel.userData.hood?hood:material
+   const film=new T.Mesh(panel.geometry,layer)
    film.renderOrder=2
    panel.add(film)
  }

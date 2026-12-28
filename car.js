@@ -8,11 +8,12 @@ import {weather} from './finish.js'
 import {installFilm} from './ppf.js'
 let source
 export async function start(box,slider=null){
+ const mobile=matchMedia('(max-width: 760px), (pointer: coarse)').matches
  const canvas=document.createElement('canvas')
  const context=canvas.getContext('webgl2',{alpha:true,antialias:true})
  if(!context)throw Error('WebGL2')
  const renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true})
- source??=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('./auto.glb')
+ source??=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('./auto.glb?v=m4-1')
  const car=(await source).scene.clone()
  const materials=new Map()
  car.traverse(o=>{
@@ -25,13 +26,14 @@ export async function start(box,slider=null){
  renderer.toneMappingExposure=1.01
  const room=new T.Scene()
  room.background=new T.Color(.048,.053,.067)
- for(let [x,y,z,w,h,p] of [[-4,4,0,1.5,11,3.4],[3,5,1,1.2,13,4],[0,7,0,12,3,3],[-5,2,0,10,.18,5],[5,.35,0,12,.16,2],[0,2,-7,11,.45,7],[-7,1.2,0,10,.32,4],[6,2,0,11,1,4],[0,3,7,9,1.2,1.7],[0,-4,0,12,12,.09]]){
+ for(let [x,y,z,w,h,p] of [[-4,4,0,1.5,11,3.4],[3,5,1,1.2,13,4],[0,7,0,12,3,3],[-5,2,0,10,.18,5],[5,.35,0,12,.16,2],[0,2,-7,11,.45,7],[-7,1.2,0,10,.32,4],[6,2,0,11,1,4],[0,3,7,9,1.2,1.7],[0,-4,0,12,12,.16],[5,1.5,5,1.2,5,1.6],[-6,.4,3,1.5,4,1.3]]){
  const plane=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(p*(x<0?.84:1),p*.96,p*(x<0?1:.91)),side:T.DoubleSide}))
  plane.position.set(x,y,z);plane.lookAt(0,0,0);room.add(plane)
  }
  const pm=new T.PMREMGenerator(renderer)
- scene.environment=pm.fromScene(room,.015,.1,40,{size:256}).texture
+ scene.environment=pm.fromScene(room,.015,.1,40,{size:mobile?128:256}).texture
  pm.dispose()
+ for(const panel of room.children){panel.geometry.dispose();panel.material.dispose()}
  const bounds=new T.Box3().setFromObject(car,true),size=bounds.getSize(new T.Vector3())
  const scale=4.7/Math.max(size.x,size.z)
  car.scale.multiplyScalar(scale);car.position.sub(bounds.getCenter(new T.Vector3()).multiplyScalar(scale))
@@ -43,9 +45,9 @@ export async function start(box,slider=null){
  g.fillStyle=gradient;g.fillRect(0,0,256,256)
  const shadow=new T.Mesh(new T.PlaneGeometry(3.4,6.1),new T.MeshBasicMaterial({map:new T.CanvasTexture(tex),transparent:true,depthWrite:false}))
  shadow.rotation.x=-Math.PI/2;shadow.position.y=-size.y*scale/2;scene.add(shadow)
- const paint=detail(car,shadow.material.map,box.classList.contains('film'))
+ const paint=detail(car,shadow.material.map)
  const finish=slider?weather(car):null
- let last=0;let offset=0,cur=0,goal=0,frame,drag,base=.93
+ let last=0;let offset=0,cur=0,goal=0,frame,drag,base=.80
  const track=box.closest('.track'),motion=matchMedia('(prefers-reduced-motion: reduce)')
  const film=box.classList.contains('film')?installFilm(car,box,motion,queue):null
  function render(){
@@ -57,9 +59,10 @@ export async function start(box,slider=null){
  const theta=base+cur
  const radius=(slider?5.72-.18*Math.sin(phase*Math.PI)**2:5.72)/Math.tan(camera.fov*Math.PI/360)/camera.aspect*.5
  camera.position.set(Math.sin(theta)*radius,(.17+.125*(1-Math.cos(cur)))*radius,Math.cos(theta)*radius)
- camera.lookAt(0,slider?-.16:-.045,0)
+ camera.lookAt(0,slider?-.085:-.025,0)
  if(film)film(camera,cur)
  renderer.render(scene,camera)
+ if(!box.dataset.triangles)box.dataset.triangles=renderer.info.render.triangles
  if(slider)box.dataset.clean=Math.round(phase*100)
  box.dataset.angle=Math.round(cur*180/Math.PI)
  if(cur!==goal)queue()
@@ -75,7 +78,7 @@ export async function start(box,slider=null){
  }
  function resize(){
  const w=box.clientWidth,h=box.clientHeight
- renderer.setPixelRatio(Math.min(2,Math.max(1.35,devicePixelRatio),1600/w));renderer.setSize(w,h,false)
+ renderer.setPixelRatio(mobile?Math.min(1.5,devicePixelRatio,820/w):Math.min(2,Math.max(1.35,devicePixelRatio),1600/w));renderer.setSize(w,h,false)
  camera.aspect=w/h;camera.fov=2*Math.atan(.36/camera.aspect)*180/Math.PI;camera.updateProjectionMatrix();update();queue()
  }
  if(film){

@@ -16,9 +16,9 @@ export function weather(car){
  const seen=new Set()
  car.traverse(o=>{
    const m=o.material
-   if(!o.isMesh||!o.visible||o.material.isMeshBasicMaterial||seen.has(m)||/Interior|Lens|Dashboard|Brake|Disc|Mirror/.test(m.name))return
+   if(!o.isMesh||!o.visible||o.material.isMeshBasicMaterial||seen.has(m)||/interior|dash|Caliper/i.test(m.name))return
    seen.add(m)
-   const amount=/Paint|PaletteMaterial006/.test(m.name)?1:m.transparent?.58:.64
+   const amount=/Paint/.test(m.name)?1:m.transparent?.58:.64
    m.customProgramCacheKey=()=> 'veltor-finish-v1'
    m.onBeforeCompile=s=>{
      s.uniforms.uRoad={value:noise}
